@@ -1,1 +1,189 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DyeGuard AI | Live Monitoring</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+    <header>
+        <div class="logo">DyeGuard <span></span></div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/problems">Problems & Solution</a>
+            <a href="/monitoring">Monitoring</a>
+            <a href="/history">History</a>
+        </nav>
+    </header>
+
+
+    <!-- MONITORING SECTION -->
+    <section class="monitoring">
+
+        <h1>Water Quality Monitoring</h1>
+
+        <p>Enter textile wastewater parameters below.</p>
+
+
+        <!-- MANUAL DATA ENTRY FORM -->
+        <div class="monitor-form">
+
+            <form action="/monitoring" method="POST">
+
+                <label>Sample ID</label>
+                <input type="text"
+                       name="sample_id"
+                       placeholder="Example: DG001"
+                       required>
+
+
+                <label>pH Level</label>
+                <input type="number"
+                       name="ph"
+                       min="0"
+                       max="14"
+                       step="0.01"
+                       placeholder="Example: 7.5"
+                       required>
+
+
+                <label>Temperature (°C)</label>
+                <input type="number"
+                       name="temperature"
+                       min="0"
+                       step="0.01"
+                       placeholder="Example: 30"
+                       required>
+
+
+                <label>TDS (mg/L)</label>
+                <input type="number"
+                       name="tds"
+                       min="0"
+                       step="0.01"
+                       placeholder="Example: 850"
+                       required>
+
+
+                <label>COD (mg/L)</label>
+                <input type="number"
+                       name="cod"
+                       min="0"
+                       step="0.01"
+                       placeholder="Example: 100"
+                       required>
+
+
+                <label>BOD (mg/L)</label>
+                <input type="number"
+                       name="bod"
+                       min="0"
+                       step="0.01"
+                       placeholder="Example: 25"
+                       required>
+
+
+                <button type="submit">
+                    Submit Measurements
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- SUBMISSION RESULT -->
+        <div id="monitorResult" class="monitor-result">
+
+            <h2>Analysis Results</h2>
+
+            {% if submitted_data %}
+
+                <h3>Measurements Received Successfully!</h3>
+
+                <p>Sample ID: {{ submitted_data.sample_id }}</p>
+                <p>pH: {{ submitted_data.ph }}</p>
+                <p>Temperature: {{ submitted_data.temperature }} °C</p>
+                <p>TDS: {{ submitted_data.tds }} mg/L</p>
+                <p>COD: {{ submitted_data.cod }} mg/L</p>
+                <p>BOD: {{ submitted_data.bod }} mg/L</p>
+
+            {% else %}
+
+                <p>Enter the readings and submit measurements.</p>
+
+            {% endif %}
+
+            {% if message %}
+                <h3>{{message}}</h3>
+            {%endif%}
+
+        </div>
+
+
+        <!-- MONITORING HISTORY -->
+        <div class="monitor-history">
+
+            <h2>Recent Monitoring History</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Sample ID</th>
+                        <th>pH</th>
+                        <th>TDS</th>
+                        <th>COD</th>
+                        <th>BOD</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% if submitted_data %}
+
+                    <tr>
+                        <td>{{ submitted_data.sample_id }}</td>
+                        <td>{{ submitted_data.ph }}</td>
+                        <td>{{ submitted_data.tds }}</td>
+                        <td>{{ submitted_data.cod }}</td>
+                        <td>{{ submitted_data.bod }}</td>
+                        <td>Received</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6">
+                            No monitoring records yet.
+                        </td>
+                    </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 DyeGuard | Mini Project</p>
+    </footer>
+
+
+</body>
+</html>
