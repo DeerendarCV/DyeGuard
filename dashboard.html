@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DyeGuard AI | Dashboard</title>
+
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">DyeGuard <span>AI</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="index.html#about">About</a>
+        </nav>
+    </header>
+
+    <section class="dashboard">
+
+        <h1>Pollution Monitoring Dashboard</h1>
+
+        <p>Textile Wastewater Quality Overview</p>
+
+        <div class="dashboard-container">
+
+            <div class="data-card">
+                <h3>pH Level</h3>
+                <h2 id="ph">10.2</h2>
+                <p>Acidity / Alkalinity</p>
+            </div>
+
+            <div class="data-card">
+                <h3>TDS Level</h3>
+                <h2 id="tds">1800</h2>
+                <p>mg/L</p>
+            </div>
+
+            <div class="data-card">
+                <h3>COD Level</h3>
+                <h2 id="cod">350</h2>
+                <p>mg/L</p>
+            </div>
+
+            <div class="data-card">
+                <h3>BOD Level</h3>
+                <h2 id="bod">120</h2>
+                <p>mg/L</p>
+            </div>
+
+        </div>
+
+        <div class="pollution-status">
+
+            <h2>Overall Pollution Status</h2>
+
+            <h1 id="status">High Risk</h1>
+
+            <p id="message">
+                Wastewater needs further assessment.
+            </p>
+
+            <button class="btn" onclick="analysePollution()">
+                Analyse Pollution
+            </button>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 DyeGuard AI | Mini Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
