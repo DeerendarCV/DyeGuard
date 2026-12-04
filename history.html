@@ -1,1 +1,105 @@
-.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DyeGuard AI - History</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 35px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #90eaf9, #e6e1ec, #edf0f1);
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            color: #050c0b;
+            margin-bottom: 35px;
+            text-shadow: 0 0 12px #45e0d055;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #bb8ab1;
+            border: 1px solid #e4c4e4;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(90deg, #8edde6, #daafd8);
+            color: rgb(10, 3, 3);
+            padding: 18px;
+            border: 1px solid #267e91;
+        }
+
+        td {
+            padding: 16px;
+            text-align: center;
+            color: #12181a;
+            border: 1px solid #294c65;
+        }
+
+        tr:nth-child(even) {
+            background: #a5f1fa;
+        }
+
+        tr:nth-child(odd) {
+            background: #aaf2f9;
+        }
+
+        tr:hover {
+            background: #24556b;
+            transition: 0.3s;
+        }
+
+        @media(max-width: 700px) {
+            body {
+                padding: 15px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 10px 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Monitoring History</h1>
+
+    <table>
+
+        <tr>
+            <th>Sample ID</th>
+            <th>pH</th>
+            <th>Temperature</th>
+            <th>TDS</th>
+            <th>COD</th>
+            <th>BOD</th>
+            <th>Date</th>
+        </tr>
+
+        {% for row in records %}
+        <tr>
+            <td>{{ row.sample_id }}</td>
+            <td>{{ row.ph }}</td>
+            <td>{{ row.temperature }}</td>
+            <td>{{ row.tds }}</td>
+            <td>{{ row.cod }}</td>
+            <td>{{ row.bod }}</td>
+            <td>{{ row.tested_at }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
