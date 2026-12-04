@@ -1,1 +1,96 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History Login | DyeGuard AI</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f8cdfa, #c5b4c3, #7badd8);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login {
+            text-align: center;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #030303;
+            font-size: 30px;
+            text-shadow: 0 0 12px #03030355;
+        }
+
+        p {
+            color: #0d0f0f;
+        }
+
+        input {
+            padding: 13px;
+            width: 230px;
+            border: 1px solid #35c9d0;
+            border-radius: 8px;
+            background: #10243c;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            box-shadow: 0 0 12px #42f5d755;
+        }
+
+        button {
+            padding: 13px 20px;
+            margin-left: 7px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #f84acd, #a968f8);
+            color: rgb(8, 7, 7);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .error {
+            color: #ff7777;
+        }
+
+        @media(max-width: 450px) {
+            input {
+                width: 85%;
+            }
+
+            button {
+                margin: 12px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login">
+        <h2>DyeGuard AI</h2>
+        <p>Monitoring History – Password Required</p>
+
+        <form method="POST">
+            <input type="password" name="password"
+                   placeholder="Enter Password" required>
+            <button type="submit">Unlock</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
